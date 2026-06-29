@@ -1,0 +1,192 @@
+@import "tailwindcss";
+@source "../../src/**/*.{ts,tsx}";
+
+/* ── Design tokens ────────────────────────────────────────── */
+:root {
+  --brand:        #0ABFBF;
+  --brand-dim:    rgba(10,191,191,0.08);
+  --brand-border: rgba(10,191,191,0.2);
+  --gold:         #C9A84C;
+  --bg:           #000;
+  --surface:      #0A0A0A;
+  --surface-2:    #111;
+  --border:       #141414;
+  --text:         #fff;
+  --text-muted:   rgba(255,255,255,0.55);
+  --text-dim:     rgba(255,255,255,0.3);
+  --focus-ring:   0 0 0 3px rgba(10,191,191,0.5);
+  --radius-pill:  999px;
+  --radius-card:  18px;
+  --max-width:    1120px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', 'Inter', system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ── Skip to content (accessibility) ─────────────────────── */
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 16px;
+  z-index: 9999;
+  padding: 10px 20px;
+  background: var(--brand);
+  color: #000;
+  font-weight: 700;
+  font-size: 14px;
+  border-radius: 0 0 10px 10px;
+  text-decoration: none;
+  transition: top 0.2s;
+}
+.skip-link:focus { top: 0; }
+
+/* ── Keyboard focus rings ─────────────────────────────────── */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: 6px;
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.032) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb { background: #222; border-radius: 2px; }
+
+.marquee-track:hover .marquee-inner { animation-play-state: paused !important; }
+
+.text-gradient-teal {
+  background: linear-gradient(135deg, #0ABFBF 0%, #078080 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+::selection { background: rgba(10,191,191,0.25); color: #fff; }
+[lang="ar"] { direction: rtl; }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ── Aurora / breathing glows ─────────────────────────────── */
+@keyframes aurora-1 {
+  0%, 100% { transform: translate(0, 0) scale(1);      opacity: 0.5; }
+  50%      { transform: translate(8%, 6%) scale(1.25); opacity: 0.85; }
+}
+@keyframes aurora-2 {
+  0%, 100% { transform: translate(0, 0) scale(1.1);     opacity: 0.4; }
+  50%      { transform: translate(-10%, -4%) scale(0.9); opacity: 0.7; }
+}
+.aurora-1 { animation: aurora-1 14s ease-in-out infinite; }
+.aurora-2 { animation: aurora-2 18s ease-in-out infinite; }
+
+/* ── Shimmer sweep on gradient text ───────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.text-shimmer {
+  background: linear-gradient(110deg, #0ABFBF 0%, #7FFFFF 30%, #0ABFBF 60%, #0ABFBF 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+/* ── Float bob (scroll indicator) ─────────────────────────── */
+@keyframes float-bob {
+  0%, 100% { transform: translateY(0);    opacity: 0.4; }
+  50%      { transform: translateY(7px);  opacity: 1; }
+}
+.float-bob { animation: float-bob 1.8s ease-in-out infinite; }
+
+/* ── Reveal helper for non-Framer elements ────────────────── */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Buttons: shine sweep on hover ────────────────────────── */
+.btn-shine { position: relative; overflow: hidden; }
+.btn-shine::after {
+  content: '';
+  position: absolute; top: 0; left: -75%;
+  width: 50%; height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.55), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+}
+.btn-shine:hover::after { left: 130%; }
+
+/* ── Film grain overlay (tactile premium texture) ─────────── */
+.grain::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* ── Drifting mesh-gradient light field ───────────────────── */
+@keyframes mesh-drift {
+  0%   { transform: translate(0,0)       rotate(0deg)   scale(1); }
+  33%  { transform: translate(4%,-3%)    rotate(40deg)  scale(1.15); }
+  66%  { transform: translate(-3%,4%)    rotate(-30deg) scale(0.92); }
+  100% { transform: translate(0,0)       rotate(0deg)   scale(1); }
+}
+.mesh-drift { animation: mesh-drift 24s ease-in-out infinite; }
+
+/* ── ECG / heartbeat line: travelling glow draw ───────────── */
+@keyframes ecg-sweep {
+  to { stroke-dashoffset: -1000; }
+}
+.ecg-path {
+  stroke-dasharray: 1000;
+  animation: ecg-sweep 7s linear infinite;
+  filter: drop-shadow(0 0 6px rgba(10,191,191,0.9));
+}
+
+/* ── Kinetic line reveal (clip wipe) ──────────────────────── */
+@keyframes line-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+
+/* ── Slow pulse for live dots / glows ─────────────────────── */
+@keyframes live-pulse {
+  0%, 100% { opacity: 1;   transform: scale(1); }
+  50%      { opacity: 0.4; transform: scale(0.85); }
+}
+.live-pulse { animation: live-pulse 1.6s ease-in-out infinite; }
+
+/* ── Conic halo spin ──────────────────────────────────────── */
+@keyframes halo-spin { to { transform: rotate(360deg); } }
+.halo-spin { animation: halo-spin 18s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
